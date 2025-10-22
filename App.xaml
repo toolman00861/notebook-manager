@@ -36,12 +36,12 @@
                     </LinearGradientBrush>
                     
                     <!-- 按钮样式 -->
-                    <Style TargetType="Button">
+                    <Style x:Key="DefaultButtonStyle" TargetType="Button">
                         <Setter Property="Background" Value="{StaticResource PrimaryColor}"/>
                         <Setter Property="Foreground" Value="White"/>
                         <Setter Property="BorderThickness" Value="0"/>
-                        <Setter Property="Padding" Value="16,8"/>
-                        <Setter Property="Margin" Value="4"/>
+                        <Setter Property="Padding" Value="16,10"/>
+                        <Setter Property="Margin" Value="0"/>
                         <Setter Property="FontWeight" Value="Medium"/>
                         <Setter Property="FontSize" Value="14"/>
                         <Setter Property="Cursor" Value="Hand"/>
@@ -49,6 +49,8 @@
                             <Setter.Value>
                                 <ControlTemplate TargetType="Button">
                                     <Border Background="{TemplateBinding Background}" 
+                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                            BorderThickness="{TemplateBinding BorderThickness}"
                                             CornerRadius="8" 
                                             Padding="{TemplateBinding Padding}">
                                         <ContentPresenter HorizontalAlignment="Center" 
@@ -60,11 +62,6 @@
                                         </Trigger>
                                         <Trigger Property="IsPressed" Value="True">
                                             <Setter Property="Background" Value="{StaticResource PrimaryHoverColor}"/>
-                                            <Setter Property="RenderTransform">
-                                                <Setter.Value>
-                                                    <ScaleTransform ScaleX="0.98" ScaleY="0.98"/>
-                                                </Setter.Value>
-                                            </Setter>
                                         </Trigger>
                                     </ControlTemplate.Triggers>
                                 </ControlTemplate>
@@ -72,24 +69,14 @@
                         </Setter>
                     </Style>
                     
-                    <!-- 危险按钮样式 -->
-                    <Style x:Key="DangerButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
-                        <Setter Property="Background" Value="{StaticResource DangerColor}"/>
-                    </Style>
-                    
-                    <!-- 成功按钮样式 -->
-                    <Style x:Key="SuccessButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
-                        <Setter Property="Background" Value="{StaticResource SuccessColor}"/>
-                    </Style>
-                    
                     <!-- 次要按钮样式 -->
-                    <Style x:Key="SecondaryButton" TargetType="Button">
-                        <Setter Property="Background" Value="Transparent"/>
-                        <Setter Property="Foreground" Value="{StaticResource PrimaryColor}"/>
+                    <Style x:Key="SecondaryButtonStyle" TargetType="Button">
+                        <Setter Property="Background" Value="{StaticResource SurfaceColor}"/>
+                        <Setter Property="Foreground" Value="{StaticResource TextColor}"/>
+                        <Setter Property="BorderBrush" Value="{StaticResource BorderColor}"/>
                         <Setter Property="BorderThickness" Value="1"/>
-                        <Setter Property="BorderBrush" Value="{StaticResource PrimaryColor}"/>
-                        <Setter Property="Padding" Value="16,8"/>
-                        <Setter Property="Margin" Value="4"/>
+                        <Setter Property="Padding" Value="16,10"/>
+                        <Setter Property="Margin" Value="0"/>
                         <Setter Property="FontWeight" Value="Medium"/>
                         <Setter Property="FontSize" Value="14"/>
                         <Setter Property="Cursor" Value="Hand"/>
@@ -107,6 +94,109 @@
                                     <ControlTemplate.Triggers>
                                         <Trigger Property="IsMouseOver" Value="True">
                                             <Setter Property="Background" Value="{StaticResource HoverColor}"/>
+                                            <Setter Property="BorderBrush" Value="{StaticResource PrimaryColor}"/>
+                                        </Trigger>
+                                        <Trigger Property="IsPressed" Value="True">
+                                            <Setter Property="Background" Value="{StaticResource HoverColor}"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                    
+                    <!-- 成功按钮样式 -->
+                    <Style x:Key="SuccessButtonStyle" TargetType="Button">
+                        <Setter Property="Background" Value="{StaticResource SuccessColor}"/>
+                        <Setter Property="Foreground" Value="White"/>
+                        <Setter Property="BorderThickness" Value="0"/>
+                        <Setter Property="Padding" Value="16,10"/>
+                        <Setter Property="Margin" Value="0"/>
+                        <Setter Property="FontWeight" Value="Medium"/>
+                        <Setter Property="FontSize" Value="14"/>
+                        <Setter Property="Cursor" Value="Hand"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}" 
+                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                            BorderThickness="{TemplateBinding BorderThickness}"
+                                            CornerRadius="8" 
+                                            Padding="{TemplateBinding Padding}">
+                                        <ContentPresenter HorizontalAlignment="Center" 
+                                                        VerticalAlignment="Center"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="Background" Value="#0D9488"/>
+                                        </Trigger>
+                                        <Trigger Property="IsPressed" Value="True">
+                                            <Setter Property="Background" Value="#0D9488"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                    
+                    <!-- 危险按钮样式 -->
+                    <Style x:Key="DangerButtonStyle" TargetType="Button">
+                        <Setter Property="Background" Value="{StaticResource DangerColor}"/>
+                        <Setter Property="Foreground" Value="White"/>
+                        <Setter Property="BorderThickness" Value="0"/>
+                        <Setter Property="Padding" Value="16,10"/>
+                        <Setter Property="Margin" Value="0"/>
+                        <Setter Property="FontWeight" Value="Medium"/>
+                        <Setter Property="FontSize" Value="14"/>
+                        <Setter Property="Cursor" Value="Hand"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}" 
+                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                            BorderThickness="{TemplateBinding BorderThickness}"
+                                            CornerRadius="8" 
+                                            Padding="{TemplateBinding Padding}">
+                                        <ContentPresenter HorizontalAlignment="Center" 
+                                                        VerticalAlignment="Center"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="Background" Value="#DC2626"/>
+                                        </Trigger>
+                                        <Trigger Property="IsPressed" Value="True">
+                                            <Setter Property="Background" Value="#DC2626"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                    
+                    <!-- 默认按钮样式（保持向后兼容） -->
+                    <Style TargetType="Button">
+                        <Setter Property="Background" Value="{StaticResource PrimaryColor}"/>
+                        <Setter Property="Foreground" Value="White"/>
+                        <Setter Property="BorderThickness" Value="0"/>
+                        <Setter Property="Padding" Value="16,10"/>
+                        <Setter Property="Margin" Value="4"/>
+                        <Setter Property="FontWeight" Value="Medium"/>
+                        <Setter Property="FontSize" Value="14"/>
+                        <Setter Property="Cursor" Value="Hand"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}" 
+                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                            BorderThickness="{TemplateBinding BorderThickness}"
+                                            CornerRadius="8" 
+                                            Padding="{TemplateBinding Padding}">
+                                        <ContentPresenter HorizontalAlignment="Center" 
+                                                        VerticalAlignment="Center"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="Background" Value="{StaticResource PrimaryHoverColor}"/>
                                         </Trigger>
                                     </ControlTemplate.Triggers>
                                 </ControlTemplate>
@@ -115,14 +205,17 @@
                     </Style>
                     
                     <!-- 文本框样式 -->
-                    <Style TargetType="TextBox">
+                    <Style x:Key="DefaultTextBoxStyle" TargetType="TextBox">
                         <Setter Property="Background" Value="{StaticResource SurfaceColor}"/>
                         <Setter Property="Foreground" Value="{StaticResource TextColor}"/>
                         <Setter Property="BorderBrush" Value="{StaticResource BorderColor}"/>
                         <Setter Property="BorderThickness" Value="1"/>
-                        <Setter Property="Padding" Value="12,8"/>
-                        <Setter Property="Margin" Value="4"/>
+                        <Setter Property="Padding" Value="12,10"/>
+                        <Setter Property="Margin" Value="0"/>
                         <Setter Property="FontSize" Value="14"/>
+                        <Setter Property="FontFamily" Value="Segoe UI"/>
+                        <Setter Property="VerticalContentAlignment" Value="Top"/>
+                        <Setter Property="HorizontalContentAlignment" Value="Left"/>
                         <Setter Property="Template">
                             <Setter.Value>
                                 <ControlTemplate TargetType="TextBox">
@@ -131,8 +224,9 @@
                                             BorderThickness="{TemplateBinding BorderThickness}"
                                             CornerRadius="6">
                                         <ScrollViewer x:Name="PART_ContentHost" 
-                                                    Margin="{TemplateBinding Padding}"
-                                                    VerticalAlignment="Center"/>
+                                                      Padding="{TemplateBinding Padding}"
+                                                      VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                      HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
                                     </Border>
                                     <ControlTemplate.Triggers>
                                         <Trigger Property="IsFocused" Value="True">
@@ -146,6 +240,74 @@
                                 </ControlTemplate>
                             </Setter.Value>
                         </Setter>
+                    </Style>
+                    
+                    <!-- 默认文本框样式（保持向后兼容） -->
+                    <Style TargetType="TextBox">
+                        <Setter Property="Background" Value="{StaticResource SurfaceColor}"/>
+                        <Setter Property="Foreground" Value="{StaticResource TextColor}"/>
+                        <Setter Property="BorderBrush" Value="{StaticResource BorderColor}"/>
+                        <Setter Property="BorderThickness" Value="1"/>
+                        <Setter Property="Padding" Value="12,10"/>
+                        <Setter Property="Margin" Value="4"/>
+                        <Setter Property="FontSize" Value="14"/>
+                        <Setter Property="FontFamily" Value="Segoe UI"/>
+                        <Setter Property="VerticalContentAlignment" Value="Top"/>
+                        <Setter Property="HorizontalContentAlignment" Value="Left"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="TextBox">
+                                    <Border Background="{TemplateBinding Background}" 
+                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                            BorderThickness="{TemplateBinding BorderThickness}"
+                                            CornerRadius="6">
+                                        <ScrollViewer x:Name="PART_ContentHost" 
+                                                      Padding="{TemplateBinding Padding}"
+                                                      VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                      HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsFocused" Value="True">
+                                            <Setter Property="BorderBrush" Value="{StaticResource PrimaryColor}"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                    
+                    <!-- 标题样式 -->
+                    <Style x:Key="TitleStyle" TargetType="TextBlock">
+                        <Setter Property="FontFamily" Value="Segoe UI"/>
+                        <Setter Property="FontSize" Value="18"/>
+                        <Setter Property="FontWeight" Value="SemiBold"/>
+                        <Setter Property="Foreground" Value="{StaticResource TextColor}"/>
+                        <Setter Property="VerticalAlignment" Value="Center"/>
+                        <Setter Property="HorizontalAlignment" Value="Left"/>
+                        <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                    </Style>
+                    
+                    <!-- 副标题样式 -->
+                    <Style x:Key="SubtitleStyle" TargetType="TextBlock">
+                        <Setter Property="FontFamily" Value="Segoe UI"/>
+                        <Setter Property="FontSize" Value="14"/>
+                        <Setter Property="FontWeight" Value="Medium"/>
+                        <Setter Property="Foreground" Value="{StaticResource TextSecondaryColor}"/>
+                        <Setter Property="VerticalAlignment" Value="Center"/>
+                        <Setter Property="HorizontalAlignment" Value="Left"/>
+                        <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                    </Style>
+                    
+                    <!-- 正文样式 -->
+                    <Style x:Key="BodyTextStyle" TargetType="TextBlock">
+                        <Setter Property="FontFamily" Value="Segoe UI"/>
+                        <Setter Property="FontSize" Value="14"/>
+                        <Setter Property="FontWeight" Value="Normal"/>
+                        <Setter Property="Foreground" Value="{StaticResource TextColor}"/>
+                        <Setter Property="VerticalAlignment" Value="Top"/>
+                        <Setter Property="HorizontalAlignment" Value="Left"/>
+                        <Setter Property="TextWrapping" Value="Wrap"/>
+                        <Setter Property="LineHeight" Value="20"/>
                     </Style>
                     
                     <!-- 列表框样式 -->
