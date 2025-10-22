@@ -1,0 +1,194 @@
+<Window x:Class="NotebookManager.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:NotebookManager"
+        mc:Ignorable="d"
+        Title="笔记管理器" Height="800" Width="1200" 
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BackgroundColor}">
+    
+    <Window.Resources>
+        <!-- 列表项样式 -->
+        <Style x:Key="ListItemStyle" TargetType="ListViewItem">
+            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="Margin" Value="0,2"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="{StaticResource PrimaryColor}"/>
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#e3f2fd"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        
+        <!-- 顶部工具栏 -->
+        <Grid Grid.Row="0" Background="{StaticResource PrimaryColor}" Margin="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            
+            <TextBlock Grid.Column="0" Text="轻量笔记系统" Foreground="White" FontSize="18" FontWeight="Bold" VerticalAlignment="Center" Margin="10"/>
+            
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="10">
+                <TextBox Width="200" Margin="0,0,10,0" Style="{StaticResource DefaultTextBoxStyle}" 
+                         Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" 
+                         VerticalAlignment="Center"/>
+                <Button Content="搜索" Style="{StaticResource DefaultButtonStyle}" Command="{Binding SearchCommand}"/>
+            </StackPanel>
+        </Grid>
+        
+        <!-- 主内容区 -->
+        <Grid Grid.Row="1" Margin="10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="250"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            
+            <!-- 左侧笔记本列表 -->
+            <Grid Grid.Column="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                
+                <TextBlock Grid.Row="0" Text="笔记本" FontWeight="Bold" Margin="0,0,0,10"/>
+                
+                <ListView Grid.Row="1" 
+                          ItemsSource="{Binding Notebooks}" 
+                          SelectedItem="{Binding SelectedNotebook}"
+                          ItemContainerStyle="{StaticResource ListItemStyle}"
+                          BorderThickness="1"
+                          BorderBrush="{StaticResource BorderColor}">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel>
+                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold"/>
+                                <TextBlock Text="{Binding Description}" FontSize="11" Opacity="0.7"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+                
+                <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,10,0,0">
+                    <Button Content="新建笔记本" Style="{StaticResource DefaultButtonStyle}" 
+                            Command="{Binding CreateNotebookCommand}" Margin="0,0,5,0"/>
+                    <Button Content="删除笔记本" Style="{StaticResource DefaultButtonStyle}" 
+                            Command="{Binding DeleteNotebookCommand}" Background="{StaticResource AccentColor}"/>
+                </StackPanel>
+            </Grid>
+            
+            <!-- 右侧笔记内容 -->
+            <Grid Grid.Column="1" Margin="10,0,0,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                
+                <!-- 笔记列表和内容区 -->
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="200"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <!-- 笔记列表 -->
+                    <Grid Grid.Column="0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        
+                        <TextBlock Grid.Row="0" Text="笔记" FontWeight="Bold" Margin="0,0,0,10"/>
+                        
+                        <ListView Grid.Row="1" 
+                                  ItemsSource="{Binding SelectedNotebook.Notes}" 
+                                  SelectedItem="{Binding SelectedNote}"
+                                  ItemContainerStyle="{StaticResource ListItemStyle}"
+                                  BorderThickness="1"
+                                  BorderBrush="{StaticResource BorderColor}">
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Title}" FontWeight="SemiBold"/>
+                                        <TextBlock Text="{Binding UpdatedAt, StringFormat='{}{0:yyyy-MM-dd HH:mm}'}" FontSize="10" Opacity="0.7"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                        
+                        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,10,0,0">
+                            <Button Content="新建笔记" Style="{StaticResource DefaultButtonStyle}" 
+                                    Command="{Binding CreateNoteCommand}" Margin="0,0,5,0"/>
+                            <Button Content="删除笔记" Style="{StaticResource DefaultButtonStyle}" 
+                                    Command="{Binding DeleteNoteCommand}" Background="{StaticResource AccentColor}"/>
+                        </StackPanel>
+                    </Grid>
+                    
+                    <!-- 笔记内容编辑区 -->
+                    <Grid Grid.Column="1" Margin="10,0,0,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        
+                        <TextBlock Grid.Row="0" Text="标题" FontWeight="Bold" Margin="0,0,0,5"/>
+                        <TextBox Grid.Row="1" Text="{Binding SelectedNote.Title, UpdateSourceTrigger=PropertyChanged}" 
+                                 Style="{StaticResource DefaultTextBoxStyle}" Margin="0,0,0,10"/>
+                        
+                        <TextBlock Grid.Row="2" Text="内容" FontWeight="Bold" Margin="0,0,0,5"/>
+                        <TextBox Grid.Row="3" Text="{Binding SelectedNote.Content, UpdateSourceTrigger=PropertyChanged}" 
+                                 Style="{StaticResource DefaultTextBoxStyle}" 
+                                 AcceptsReturn="True" TextWrapping="Wrap" 
+                                 VerticalScrollBarVisibility="Auto" 
+                                 Height="300"/>
+                        
+                        <StackPanel Grid.Row="4" Orientation="Horizontal" Margin="0,10,0,0">
+                            <Button Content="保存笔记" Style="{StaticResource DefaultButtonStyle}" 
+                                    Command="{Binding SaveNoteCommand}" Margin="0,0,10,0"/>
+                            <Button Content="导出为Markdown" Style="{StaticResource DefaultButtonStyle}" 
+                                    Command="{Binding ExportCommand}" CommandParameter="md" Margin="0,0,10,0"/>
+                            <Button Content="导出为文本" Style="{StaticResource DefaultButtonStyle}" 
+                                    Command="{Binding ExportCommand}" CommandParameter="txt"/>
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </Grid>
+        </Grid>
+        
+        <!-- 底部状态栏 -->
+        <StatusBar Grid.Row="2" Background="{StaticResource PrimaryColor}">
+            <StatusBarItem>
+                <TextBlock Text="轻量笔记系统 v1.0" Foreground="White"/>
+            </StatusBarItem>
+        </StatusBar>
+        
+        <!-- 加载指示器 -->
+        <Grid Grid.Row="1" Background="#80000000" Visibility="{Binding IsLoading, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                <TextBlock Text="正在加载..." Foreground="White" FontSize="16" HorizontalAlignment="Center"/>
+                <ProgressBar IsIndeterminate="True" Width="200" Height="10" Margin="0,10,0,0"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
